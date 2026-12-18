@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — a lantern card duel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="table" aria-label="Ember and Tide card game table">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBER <span class="amp">&amp;</span> TIDE</div>
+    <div id="round-pill">Round 1</div>
+    <div class="top-actions">
+      <button id="sound-btn" type="button" title="Toggle sound (M)">♪ Sound on</button>
+      <button id="help-btn" type="button" title="How to play (H)">? Rules</button>
+      <button id="restart-btn" type="button" title="Restart duel (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="opponent-zone" aria-label="Opponent">
+    <div class="fighter" id="opponent-card">
+      <div class="portrait keeper" aria-hidden="true"><span class="hood"></span><span class="eyes"></span><span class="lantern">✦</span></div>
+      <div class="fighter-info">
+        <h2>The Lantern Keeper <span class="tag">AI RIVAL</span></h2>
+        <div class="hp-row"><span class="hp-label">♥ <b id="opp-hp">26</b>/26</span><div class="hp-bar"><i id="opp-hp-fill"></i></div><span class="shield" id="opp-shield">🛡 0</span></div>
+        <div class="intent" id="intent">Intent: —</div>
+      </div>
+      <div class="pile"><b id="opp-deck">18</b><span>deck</span></div>
+    </div>
+    <div id="opp-hand" class="hand opp-hand" aria-label="Opponent hand, face down"></div>
+  </section>
+
+  <section id="arena" aria-label="Arena">
+    <div id="played-row"></div>
+    <div id="banner" role="status" aria-live="polite">Your turn — play cards, then End Turn.</div>
+    <div id="combo-meter" title="Play two cards of one suit in a turn for Resonance">
+      <span>RESONANCE</span><div class="pips" id="combo-pips"><i></i><i></i></div><b id="combo-text">same suit ×2 = +3 power</b>
+    </div>
+  </section>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div class="player-bar">
+      <div class="fighter-info">
+        <h2>You, the Tidecaller</h2>
+        <div class="hp-row"><span class="hp-label">♥ <b id="you-hp">26</b>/26</span><div class="hp-bar you"><i id="you-hp-fill"></i></div><span class="shield" id="you-shield">🛡 0</span></div>
+      </div>
+      <div id="energy" aria-label="Energy"></div>
+      <div class="pile"><b id="you-deck">18</b><span>deck</span></div>
+      <button id="end-turn" type="button">End Turn ⏎</button>
+    </div>
+    <div id="your-hand" class="hand your-hand"></div>
+    <p id="hint">Click a glowing card (or press 1–7). Beat the Keeper's intent suit to gain Guard. Ember ▸ Leaf ▸ Tide ▸ Ember · Star is wild.</p>
+  </section>
+
+  <div id="overlay"></div>
+  <div id="fx" aria-hidden="true"></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
